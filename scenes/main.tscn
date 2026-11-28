@@ -1,72 +1,21 @@
-[gd_scene load_steps=23 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 
 [sub_resource type="Environment" id="Env_1"]
 background_mode = 1
-background_color = Color(0.45, 0.65, 0.9, 1)
-
-[sub_resource type="StandardMaterial3D" id="GroundMat"]
-albedo_color = Color(0.35, 0.65, 0.35, 1)
-
-[sub_resource type="BoxMesh" id="GroundMesh"]
-size = Vector3(40, 1, 40)
-
-[sub_resource type="BoxShape3D" id="GroundShape"]
-size = Vector3(40, 1, 40)
-
-[sub_resource type="StandardMaterial3D" id="BlueMat"]
-albedo_color = Color(0.25, 0.45, 0.9, 1)
-
-[sub_resource type="BoxMesh" id="BoxAMesh"]
-size = Vector3(4, 2, 2)
-
-[sub_resource type="BoxShape3D" id="BoxAShape"]
-size = Vector3(4, 2, 2)
-
-[sub_resource type="StandardMaterial3D" id="PurpleMat"]
-albedo_color = Color(0.6, 0.35, 0.85, 1)
-
-[sub_resource type="BoxMesh" id="BoxBMesh"]
-size = Vector3(2, 4, 2)
-
-[sub_resource type="BoxShape3D" id="BoxBShape"]
-size = Vector3(2, 4, 2)
-
-[sub_resource type="StandardMaterial3D" id="RedMat"]
-albedo_color = Color(0.9, 0.4, 0.35, 1)
-
-[sub_resource type="BoxMesh" id="BoxCMesh"]
-size = Vector3(6, 1, 3)
-
-[sub_resource type="BoxShape3D" id="BoxCShape"]
-size = Vector3(6, 1, 3)
-
-[sub_resource type="StandardMaterial3D" id="YellowMat"]
-albedo_color = Color(0.95, 0.8, 0.3, 1)
-
-[sub_resource type="BoxMesh" id="BoxDMesh"]
-size = Vector3(2, 2, 2)
-
-[sub_resource type="BoxShape3D" id="BoxDShape"]
-size = Vector3(2, 2, 2)
-
-[sub_resource type="StandardMaterial3D" id="OrangeMat"]
-albedo_color = Color(0.88, 0.54, 0.3, 1)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_1"]
-radius = 0.4
-height = 1.4
+background_color = Color(0.02, 0.03, 0.06, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.3, 0.35, 0.5, 1)
+ambient_light_energy = 0.3
+fog_enabled = true
+fog_light_color = Color(0.35, 0.4, 0.5, 1)
+fog_density = 0.055
+fog_sky_affect = 0.2
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape_1"]
 radius = 0.4
-height = 1.4
-
-[sub_resource type="BoxMesh" id="NoseMesh"]
-size = Vector3(0.2, 0.2, 0.3)
-
-[sub_resource type="StandardMaterial3D" id="DarkMat"]
-albedo_color = Color(0.15, 0.15, 0.2, 1)
+height = 1.7
 
 [node name="Main" type="Node3D"]
 script = ExtResource("1_main")
@@ -74,143 +23,66 @@ script = ExtResource("1_main")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Env_1")
 
-[node name="Sun" type="DirectionalLight3D" parent="."]
-rotation = Vector3(-0.9, -0.6, 0)
-shadow_enabled = true
-
-[node name="Ground" type="StaticBody3D" parent="."]
-
-[node name="Mesh" type="MeshInstance3D" parent="Ground"]
-position = Vector3(0, -0.5, 0)
-mesh = SubResource("GroundMesh")
-surface_material_override/0 = SubResource("GroundMat")
-
-[node name="Collision" type="CollisionShape3D" parent="Ground"]
-position = Vector3(0, -0.5, 0)
-shape = SubResource("GroundShape")
-
-[node name="BoxA" type="StaticBody3D" parent="."]
-position = Vector3(5, 1, -4)
-
-[node name="Mesh" type="MeshInstance3D" parent="BoxA"]
-mesh = SubResource("BoxAMesh")
-surface_material_override/0 = SubResource("BlueMat")
-
-[node name="Collision" type="CollisionShape3D" parent="BoxA"]
-shape = SubResource("BoxAShape")
-
-[node name="BoxB" type="StaticBody3D" parent="."]
-position = Vector3(-6, 2, -6)
-
-[node name="Mesh" type="MeshInstance3D" parent="BoxB"]
-mesh = SubResource("BoxBMesh")
-surface_material_override/0 = SubResource("PurpleMat")
-
-[node name="Collision" type="CollisionShape3D" parent="BoxB"]
-shape = SubResource("BoxBShape")
-
-[node name="BoxC" type="StaticBody3D" parent="."]
-position = Vector3(-4, 0.5, 5)
-
-[node name="Mesh" type="MeshInstance3D" parent="BoxC"]
-mesh = SubResource("BoxCMesh")
-surface_material_override/0 = SubResource("RedMat")
-
-[node name="Collision" type="CollisionShape3D" parent="BoxC"]
-shape = SubResource("BoxCShape")
-
-[node name="BoxD" type="StaticBody3D" parent="."]
-position = Vector3(7, 1, 3)
-
-[node name="Mesh" type="MeshInstance3D" parent="BoxD"]
-mesh = SubResource("BoxDMesh")
-surface_material_override/0 = SubResource("YellowMat")
-
-[node name="Collision" type="CollisionShape3D" parent="BoxD"]
-shape = SubResource("BoxDShape")
+[node name="ExploreRoot" type="Node3D" parent="."]
 
 [node name="Player" type="CharacterBody3D" parent="."]
-position = Vector3(0, 0.8, 6)
-
-[node name="Mesh" type="MeshInstance3D" parent="Player"]
-mesh = SubResource("CapsuleMesh_1")
-surface_material_override/0 = SubResource("OrangeMat")
-
-[node name="Nose" type="MeshInstance3D" parent="Player"]
-position = Vector3(0, 0.25, -0.45)
-mesh = SubResource("NoseMesh")
-surface_material_override/0 = SubResource("DarkMat")
+position = Vector3(0, 1, 34)
 
 [node name="Collision" type="CollisionShape3D" parent="Player"]
 shape = SubResource("CapsuleShape_1")
 
-[node name="Camera" type="Camera3D" parent="."]
-position = Vector3(0, 11, 15)
+[node name="Head" type="Node3D" parent="Player"]
+position = Vector3(0, 0.55, 0)
 
-[node name="UI" type="CanvasLayer" parent="."]
+[node name="Camera" type="Camera3D" parent="Player/Head"]
+current = true
+fov = 70.0
 
-[node name="TitleLabel" type="Label" parent="UI"]
+[node name="Flashlight" type="SpotLight3D" parent="Player/Head/Camera"]
+light_color = Color(1, 0.9, 0.75, 1)
+light_energy = 4.0
+spot_range = 30.0
+spot_angle = 30.0
+
+[node name="NovelLayer" type="CanvasLayer" parent="."]
+
+[node name="Background" type="ColorRect" parent="NovelLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.07, 0.15, 1)
+
+[node name="Chara" type="ColorRect" parent="NovelLayer"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -280.0
+offset_right = 120.0
+offset_bottom = 140.0
+color = Color(0.88, 0.54, 0.3, 1)
+
+[node name="TitleLabel" type="Label" parent="NovelLayer"]
 layout_mode = 1
 offset_left = 24.0
 offset_top = 16.0
 offset_right = 500.0
 offset_bottom = 52.0
 theme_override_font_sizes/font_size = 28
-text = "3Dラン + ノベル サンプル"
+text = "霧の森"
 
-[node name="HintLabel" type="Label" parent="UI"]
-layout_mode = 1
-offset_left = 24.0
-offset_top = 56.0
-offset_right = 760.0
-offset_bottom = 88.0
-theme_override_font_sizes/font_size = 18
-text = "移動: WASD / 矢印キー / 右のボタン"
-
-[node name="PadUp" type="Button" parent="UI"]
-layout_mode = 1
-offset_left = 1162.0
-offset_top = 388.0
-offset_right = 1218.0
-offset_bottom = 444.0
-focus_mode = 0
-text = "前"
-
-[node name="PadLeft" type="Button" parent="UI"]
-layout_mode = 1
-offset_left = 1100.0
-offset_top = 450.0
-offset_right = 1156.0
-offset_bottom = 506.0
-focus_mode = 0
-text = "左"
-
-[node name="PadRight" type="Button" parent="UI"]
-layout_mode = 1
-offset_left = 1224.0
-offset_top = 450.0
-offset_right = 1274.0
-offset_bottom = 506.0
-focus_mode = 0
-text = "右"
-
-[node name="PadDown" type="Button" parent="UI"]
-layout_mode = 1
-offset_left = 1162.0
-offset_top = 512.0
-offset_right = 1218.0
-offset_bottom = 568.0
-focus_mode = 0
-text = "後"
-
-[node name="DialoguePanel" type="Panel" parent="UI"]
+[node name="DialoguePanel" type="Panel" parent="NovelLayer"]
 layout_mode = 1
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = -150.0
 
-[node name="DialogueLabel" type="Label" parent="UI/DialoguePanel"]
+[node name="DialogueLabel" type="Label" parent="NovelLayer/DialoguePanel"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -224,7 +96,7 @@ grow_vertical = 2
 autowrap_mode = 2
 vertical_alignment = 1
 
-[node name="NextButton" type="Button" parent="UI/DialoguePanel"]
+[node name="NextButton" type="Button" parent="NovelLayer/DialoguePanel"]
 layout_mode = 1
 anchor_left = 1.0
 anchor_top = 1.0
@@ -237,12 +109,141 @@ offset_bottom = -20.0
 focus_mode = 0
 text = "進む"
 
-[connection signal="button_down" from="UI/PadUp" to="." method="_on_pad_down" binds=["up"]]
-[connection signal="button_up" from="UI/PadUp" to="." method="_on_pad_up" binds=["up"]]
-[connection signal="button_down" from="UI/PadLeft" to="." method="_on_pad_down" binds=["left"]]
-[connection signal="button_up" from="UI/PadLeft" to="." method="_on_pad_up" binds=["left"]]
-[connection signal="button_down" from="UI/PadRight" to="." method="_on_pad_down" binds=["right"]]
-[connection signal="button_up" from="UI/PadRight" to="." method="_on_pad_up" binds=["right"]]
-[connection signal="button_down" from="UI/PadDown" to="." method="_on_pad_down" binds=["down"]]
-[connection signal="button_up" from="UI/PadDown" to="." method="_on_pad_up" binds=["down"]]
-[connection signal="pressed" from="UI/DialoguePanel/NextButton" to="." method="_on_next_button_pressed"]
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Vignette" type="ColorRect" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.6, 0, 0, 0)
+
+[node name="ObjectiveLabel" type="Label" parent="HUD"]
+layout_mode = 1
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 400.0
+offset_bottom = 52.0
+theme_override_font_sizes/font_size = 26
+text = "光の欠片 0 / 5"
+
+[node name="PresenceLabel" type="Label" parent="HUD"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -260.0
+offset_top = 16.0
+offset_right = -24.0
+offset_bottom = 52.0
+theme_override_font_sizes/font_size = 26
+text = "気配 0%"
+horizontal_alignment = 2
+
+[node name="StaminaLabel" type="Label" parent="HUD"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -208.0
+offset_right = -30.0
+offset_bottom = -176.0
+theme_override_font_sizes/font_size = 20
+text = "スタミナ 100"
+horizontal_alignment = 2
+
+[node name="MessageLabel" type="Label" parent="HUD"]
+layout_mode = 1
+anchor_right = 1.0
+offset_top = 300.0
+offset_bottom = 344.0
+theme_override_font_sizes/font_size = 28
+text = ""
+horizontal_alignment = 1
+
+[node name="RetryButton" type="Button" parent="HUD"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = 30.0
+offset_right = 75.0
+offset_bottom = 80.0
+focus_mode = 0
+visible = false
+text = "もう一度"
+
+[node name="PadUp" type="Button" parent="HUD"]
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 70.0
+offset_top = -224.0
+offset_right = 126.0
+offset_bottom = -168.0
+focus_mode = 0
+text = "前"
+
+[node name="PadLeft" type="Button" parent="HUD"]
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -162.0
+offset_right = 64.0
+offset_bottom = -106.0
+focus_mode = 0
+text = "左"
+
+[node name="PadRight" type="Button" parent="HUD"]
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 132.0
+offset_top = -162.0
+offset_right = 188.0
+offset_bottom = -106.0
+focus_mode = 0
+text = "右"
+
+[node name="PadDown" type="Button" parent="HUD"]
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 70.0
+offset_top = -162.0
+offset_right = 126.0
+offset_bottom = -106.0
+focus_mode = 0
+text = "後"
+
+[node name="PadDash" type="Button" parent="HUD"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -162.0
+offset_right = -30.0
+offset_bottom = -106.0
+focus_mode = 0
+text = "ダッシュ"
+
+[connection signal="pressed" from="NovelLayer/DialoguePanel/NextButton" to="." method="_on_next_button_pressed"]
+[connection signal="pressed" from="HUD/RetryButton" to="." method="_on_retry_button_pressed"]
+[connection signal="button_down" from="HUD/PadUp" to="." method="_on_pad_down" binds=["up"]]
+[connection signal="button_up" from="HUD/PadUp" to="." method="_on_pad_up" binds=["up"]]
+[connection signal="button_down" from="HUD/PadLeft" to="." method="_on_pad_down" binds=["left"]]
+[connection signal="button_up" from="HUD/PadLeft" to="." method="_on_pad_up" binds=["left"]]
+[connection signal="button_down" from="HUD/PadRight" to="." method="_on_pad_down" binds=["right"]]
+[connection signal="button_up" from="HUD/PadRight" to="." method="_on_pad_up" binds=["right"]]
+[connection signal="button_down" from="HUD/PadDown" to="." method="_on_pad_down" binds=["down"]]
+[connection signal="button_up" from="HUD/PadDown" to="." method="_on_pad_up" binds=["down"]]
+[connection signal="button_down" from="HUD/PadDash" to="." method="_on_pad_down" binds=["dash"]]
+[connection signal="button_up" from="HUD/PadDash" to="." method="_on_pad_up" binds=["dash"]]
