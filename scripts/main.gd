@@ -172,8 +172,8 @@ func _physics_process(delta: float) -> void:
 	if input_dir.length() > 1.0:
 		input_dir = input_dir.normalized()
 
-	var want_dash := Input.is_physical_key_pressed(KEY_SHIFT) or _pad["dash"]
-	var dashing := want_dash and _stamina > 1.0 and input_dir != Vector2.ZERO
+	var want_dash: bool = Input.is_physical_key_pressed(KEY_SHIFT) or bool(_pad["dash"])
+	var dashing: bool = want_dash and _stamina > 1.0 and input_dir != Vector2.ZERO
 	if dashing:
 		_stamina = maxf(_stamina - 30.0 * delta, 0.0)
 	else:
