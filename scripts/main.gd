@@ -14,24 +14,17 @@ const SHARD_POSITIONS: Array[Vector3] = [
 	Vector3(8, 1, -30), Vector3(22, 1, 10),
 ]
 const GATE_POS := Vector3(0, 0, -37)
-const START_LINES: Array[String] = [
-	"夜の森に着いた。ここから先は、懐中電灯だけが頼りだ。",
-	"光の欠片を5つ集めて、北の鳥居から出る。それが約束。",
-	"……行こう。何か、いる気配がする。",
-]
-const END_LINES: Array[String] = [
-	"鳥居をくぐった。森の音が、すっと遠くなった。",
-	"欠片は全部、ポケットの中で小さく光っている。",
-	"おわり。探索パート、クリアだよ。",
-]
+## ノベル部分は Dialogic のタイムラインが担当する（dialogic-test-1 で接続）。
+## 導入の最後の [signal arg="start_explore"] で探索が始まり、
+## クリア時に結末タイムラインを開始する。
+const INTRO_TIMELINE := "res://timelines/intro.dtl"
+const ENDING_TIMELINE := "res://timelines/ending.dtl"
 
 const WALK_SPEED := 4.2
 const DASH_SPEED := 6.8
 const GRAVITY := 24.0
 
 var _mode := "novel"  # novel / explore / over
-var _lines: Array[String] = START_LINES
-var _index := 0
 var _yaw := 0.0
 var _pitch := 0.0
 var _pad := {"up": false, "down": false, "left": false, "right": false, "dash": false}
@@ -50,7 +43,6 @@ var _rng := RandomNumberGenerator.new()
 @onready var _explore_root: Node3D = $ExploreRoot
 @onready var _novel_layer: CanvasLayer = $NovelLayer
 @onready var _hud: CanvasLayer = $HUD
-@onready var _dialogue_label: Label = $NovelLayer/DialoguePanel/DialogueLabel
 @onready var _objective_label: Label = $HUD/ObjectiveLabel
 @onready var _presence_label: Label = $HUD/PresenceLabel
 @onready var _stamina_label: Label = $HUD/StaminaLabel
@@ -62,30 +54,26 @@ var _rng := RandomNumberGenerator.new()
 func _ready() -> void:
 	_rng.seed = 12345
 	_build_forest()
-	_show_line()
 	_set_mode("novel")
+	Dialogic.signal_event.connect(_on_dialogic_signal)
+	Dialogic.start(INTRO_TIMELINE)
 
 
 func _set_mode(mode: String) -> void:
 	_mode = mode
-	_novel_layer.visible = mode == "novel"
+	_novel_layer.visible = false  # ノベル表示は Dialogic 側に移行。旧レイヤーは不使用
 	_hud.visible = mode != "novel"
 	_explore_root.visible = mode != "novel"
 	_player.visible = mode != "novel"
 	_retry_button.visible = mode == "over"
 
 
-func _show_line() -> void:
-	_dialogue_label.text = _lines[_index]
-
-
 func _on_next_button_pressed() -> void:
-	if _mode != "novel":
-		return
-	if _index < _lines.size() - 1:
-		_index += 1
-		_show_line()
-	elif _lines == START_LINES:
+	pass  # 旧ノベルUI用。シーン側の接続が残っているためスタブとして残置
+
+
+func _on_dialogic_signal(argument: Variant) -> void:
+	if argument == "start_explore":
 		_start_explore()
 
 
@@ -116,10 +104,8 @@ func _game_over() -> void:
 
 
 func _clear() -> void:
-	_lines = END_LINES
-	_index = 0
-	_show_line()
 	_set_mode("novel")
+	Dialogic.start(ENDING_TIMELINE)
 
 
 func _on_retry_button_pressed() -> void:
